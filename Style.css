@@ -12,7 +12,7 @@
 
 /* General variables of colors */ 
 :root{
-    --fondo: #516d72;
+    --fondo: #0F1C2E;
     --blanvo: #fff;
     --Azul_detalles: #6AE5FB;
 }
@@ -33,8 +33,74 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    position: relative;
     gap: 1rem;
     text-align: center;
+}
+
+@property --y {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: -1%;
+}
+
+.snowball,
+.snowball::before,
+.snowball::after{
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    content: '';
+    overflow: hidden;
+
+    background-image: 
+        radial-gradient(
+            circle at 5% calc(var( --y) * 1),
+            #fff 3px, transparent 6px
+        ),
+        radial-gradient(
+            circle at 65% calc(var( --y) * 1.3),
+            #fff 2px, transparent 4px
+        );
+}
+
+.snowball{
+    animation: 
+        snowball 20s linear infinite;
+    background-size: 65% 100%;
+}
+
+.snowball::before{
+    animation: 
+        snowball 27s linear infinite,
+        wind 27s ease-in-out infinite;
+    inset: -4rem 0 0;
+    opacity: 0.8;
+    background-size: 45% 100%;
+}
+
+.snowball::after{
+    animation: 
+        snowball 23s linear infinite,
+        wind 23s ease-in-out infinite;
+    inset: -8rem 0 0;
+    opacity: 0.7;
+    background-size: 32% 100%;
+}
+
+@keyframes snowball {
+    0% {
+        --y: -1%;
+    }
+    100%{
+        --y: 101%;
+    }
+}
+
+@keyframes wind {
+    50% {
+        translate: 200px;
+    }
 }
 
 .container{
