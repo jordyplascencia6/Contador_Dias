@@ -14,7 +14,7 @@
 :root{
     --fondo: #0F1C2E;
     --blanvo: #fff;
-    --Azul_detalles: #6AE5FB;
+    --Azul_detalles: #F4F7FA;
 }
 
 /* general style */
@@ -137,6 +137,10 @@ body {
     border: 6px double;
     width: 200px;
     height: 200px;
+}
+
+.texto {
+    color: #F4F7FA;
 }
 
 .grande{
